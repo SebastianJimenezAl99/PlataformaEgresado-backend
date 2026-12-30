@@ -45,4 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed', // Hashea automáticamente la contraseña si usas Laravel 11/12
         ];
     }
+
+    public function administrativo()
+    {
+        return $this->hasOne(Administrativo::class, 'user_id', 'id_user');
+    }
 }

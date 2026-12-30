@@ -11,7 +11,7 @@ class PermisoService
     {
         $admin = $request->user()?->administrativo;
 
-        if (!$admin || $admin->estado !== 'ACTIVO') {
+        if (!$admin || $admin->estado === 'INACTIVO') {
             return response()->json([
                 'status' => false,
                 'message' => 'No autorizado.',
