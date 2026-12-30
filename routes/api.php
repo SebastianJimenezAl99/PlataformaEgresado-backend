@@ -30,7 +30,7 @@ Route::prefix('unicolombo_egresados')->group(function () {
         Route::post('/administrativos', [AdministrativoController::class, 'store']);         // Crear
         Route::put('/administrativos/{id}', [AdministrativoController::class, 'update']);     // Actualizar
         Route::delete('/administrativos/{id}', [AdministrativoController::class, 'destroy']); // Inactivar
-        Route::put('/administrativos/{id}/permisos', [AdministrativoController::class, 'syncPermisos']); // Permisos
+        Route::patch('/administrativos/{id}/activar', [AdministrativoController::class, 'activar']); // Reactivar
     });
 
 });
