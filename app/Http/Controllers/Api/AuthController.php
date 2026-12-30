@@ -31,6 +31,14 @@ class AuthController extends Controller
                 'message' => 'Las credenciales proporcionadas son incorrectas.'
             ], 401);
         }
+        //Verificamios que su estado no sea ignactivo
+        $estado = $this->obtenerEstadoPerfil($user);
+        if ($estado === 'INACTIVO') {
+            return response()->json([
+                'status' => false,
+                'message' => 'Tu cuenta se encuentra inactiva. Contacta al administrador.',
+            ], 403);
+        }
 
         // 1. Eliminar TODOS los tokens anteriores de este usuario
         $user->tokens()->delete();
@@ -110,5 +118,19 @@ class AuthController extends Controller
                 'role' => $request->user()->role,
             ]
         ], 200);
+    }
+
+    private function obtenerEstadoPerfil(User $user): ?string
+    {
+        $role = strtolower((string) $user->role);
+
+        $perfil = match ($role) {
+            'administrativo' => $user->administrativo,
+            'egresado' => $user->egresado,
+            'empresa' => $user->empresa,
+            default => null,
+        };
+
+        return $perfil?->estado;
     }
 }

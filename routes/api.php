@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AdministrativoController;
+use App\Http\Controllers\Api\AuditoriaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
@@ -24,6 +25,9 @@ Route::prefix('unicolombo_egresados')->group(function () {
         // Catálogo de permisos
         Route::get('/permisos', [PermisoController::class, 'index']);
 
+        Route::get('/administrativos/auditoria', [AuditoriaController::class, 'index']);
+        Route::get('/administrativos/auditoria/{id}', [AuditoriaController::class, 'show']);
+
         // CRUD Completo de Administrativos
         Route::get('/administrativos', [AdministrativoController::class, 'index']);          // Listar
         Route::get('/administrativos/{id}', [AdministrativoController::class, 'show']);      // Ver uno
@@ -31,6 +35,8 @@ Route::prefix('unicolombo_egresados')->group(function () {
         Route::put('/administrativos/{id}', [AdministrativoController::class, 'update']);     // Actualizar
         Route::delete('/administrativos/{id}', [AdministrativoController::class, 'destroy']); // Inactivar
         Route::patch('/administrativos/{id}/activar', [AdministrativoController::class, 'activar']); // Reactivar
+
+        
     });
 
 });
